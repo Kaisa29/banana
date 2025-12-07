@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Hệ Thống Nhận Diện</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --text-main: #2d3748;
+            --text-light: #718096;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f2f5;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-main);
+            padding-bottom: 2rem;
+        }
+
+        /* Animation */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            margin-top: 1.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .brand h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.2rem;
+        }
+
+        .brand p { font-size: 0.875rem; color: var(--text-light); }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info-group { text-align: right; }
+        .user-name { font-weight: 600; display: block; color: var(--text-main); }
+        .user-role { font-size: 0.75rem; color: var(--text-light); }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn-logout {
+            padding: 0.5rem 1rem;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            color: #e53e3e;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-logout:hover { background: #fff5f5; border-color: #feb2b2; }
+
+        /* GRID LAYOUT FOR MAIN CONTENT */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        /* SLIDER SECTION */
+        .slider-card {
+            background: #fff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            height: 400px;
+            position: relative;
+        }
+
+        .slide { display: none; height: 100%; width: 100%; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; }
+        .slide-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            padding: 2rem;
+            color: #fff;
+        }
+
+        /* ACTION SIDEBAR */
+        .actions-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            padding: 1.25rem;
+            background: var(--glass-bg);
+            border-radius: var(--radius);
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .action-btn i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #edf2f7;
+            border-radius: 10px;
+            color: #5a67d8;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            background: #fff;
+        }
+
+        .action-btn.primary i { background: #e0e7ff; color: #434190; }
+        .action-btn.warning i { background: #ffebd8; color: #dd6b20; }
+        .action-btn.info i { background: #e6fffa; color: #319795; }
+        .action-btn.forum i { background: #e9d8fd; color: #805ad5; }
+        .action-btn.success i { background: #f0fff4; color: #38a169; }
+
+        /* HISTORY SECTION */
+        .history-container {
+            margin-top: 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .custom-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 0.5rem;
+        }
+
+        .custom-table th {
+            text-align: left;
+            padding: 1rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .custom-table td {
+            background: #fff;
+            padding: 1rem;
+            vertical-align: middle;
+        }
+        
+        .custom-table tbody tr {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+
+        .custom-table tbody tr:hover { transform: scale(1.01); }
+
+        .custom-table tbody tr td:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+        .custom-table tbody tr td:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+
+        .thumbnail {
+            width: 80px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid #edf2f7;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #ebf8ff;
+            color: #3182ce;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; gap: 1rem; text-align: center; }
+            .user-profile { flex-direction: column; }
+            .user-info-group { text-align: center; }
+            .slider-card { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container fade-in">
+        <header class="header">
+            <div class="brand">
+                <h1>AI VISION DASHBOARD</h1>
+                <p>Hệ thống quản lý & nhận diện thông minh</p>
+            </div>
+            
+            <div class="user-profile">
+                <div class="user-info-group">
+                    <span class="user-name">Xin chào, {{ username }}</span>
+                    <span class="user-role">Member</span>
+                </div>
+                {% if avatar_id %}
+                <img src="{{ request.url_for('get_avatar_image', file_id=avatar_id) }}" alt="Avatar" class="avatar">
+                {% else %}
+                <img src="https://ui-avatars.com/api/?name={{ username }}&background=random" alt="Avatar" class="avatar">
+                {% endif %}
+                <a href="{{ request.url_for('logout') }}" class="btn-logout"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            
+            <div class="slider-wrapper">
+                <div id="image-slider" class="slider-card">
+                    {% for image_path in slider_images %}
+                    <div class="slide fade">
+                        <img src="{{ request.url_for('static', path=image_path) }}" alt="Slider Image">
+                        <div class="slide-overlay">
+                            <h3>Công nghệ AI Tiên tiến</h3>
+                            <p>Phân tích dữ liệu hình ảnh chính xác</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <nav class="actions-card">
+                <a href="{{ request.url_for('streamlit_redirect') }}" class="action-btn primary">
+                    <i class="fas fa-rocket"></i>
+                    <div>
+                        <div>Bắt đầu nhận diện</div>
+                        <div style="font-size: 0.75rem; color: var(--text-light); font-weight: 400;">Mở công cụ AI</div>
+                    </div>
+                </a>
+
+                <a href="{{ request.url_for('forum_page') }}" class="action-btn forum">
+                    <i class="fas fa-comments"></i>
+                    Diễn đàn thảo luận
+                </a>
+
+                <a href="{{ request.url_for('edit_profile_get') }}" class="action-btn warning">
+                    <i class="fas fa-user-cog"></i>
+                    Cập nhật hồ sơ
+                </a>
+
+                {% if history %}
+                <div id="toggle-history-btn" class="action-btn info" style="cursor: pointer;">
+                    <i class="fas fa-history"></i>
+                    Xem Lịch sử
+                </div>
+                
+                <a href="{{ request.url_for('export_history') }}" id="export-csv-btn" class="action-btn success" style="display: none;">
+                    <i class="fas fa-file-csv"></i>
+                    Xuất báo cáo CSV
+                </a>
+                {% endif %}
+            </nav>
+        </div>
+
+        <div id="history-section" class="history-container" style="display: none;">
+            <div class="section-title">
+                <i class="fas fa-list-alt" style="color: #4c51bf;"></i> Lịch sử hoạt động
+            </div>
+
+            {% if history %}
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Ảnh kết quả</th>
+                                <th>Tên file</th>
+                                <th>Kết quả</th>
+                                <th>Thời gian</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in history %}
+                            <tr>
+                                <td>
+                                    <img src="{{ request.url_for('get_image', file_id=item._id) }}" class="thumbnail" onclick="window.open(this.src, '_blank')">
+                                </td>
+                                <td style="font-weight: 500;">{{ item.original_filename }}</td>
+                                <td><span class="badge">{{ item.num_objects }} Đối tượng</span></td>
+                                <td style="color: var(--text-light); font-size: 0.9rem;">
+                                    <i class="far fa-clock"></i> {{ item.uploadDate.strftime('%d-%m-%Y %H:%M') }}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div style="text-align: center; padding: 3rem; color: var(--text-light);">
+                    <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                    <p>Chưa có dữ liệu lịch sử nào.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        // Slider Logic
+        let slideIndex = 0;
+        showSlides();
+
+        function showSlides() {
+            let i;
+            const slides = document.getElementsByClassName("slide");
+            if (slides.length === 0) return;
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) {slideIndex = 1}
+            slides[slideIndex-1].style.display = "block";
+            // Animation fade reset
+            slides[slideIndex-1].classList.remove('fade');
+            void slides[slideIndex-1].offsetWidth; // trigger reflow
+            slides[slideIndex-1].classList.add('fade');
+            
+            setTimeout(showSlides, 4000); 
+        }
+
+        // Toggle History Logic
+        const historyBtn = document.getElementById('toggle-history-btn');
+        if (historyBtn) {
+            historyBtn.addEventListener('click', function() {
+                const historySection = document.getElementById('history-section');
+                const exportCsvBtn = document.getElementById('export-csv-btn');
+                const sliderWrapper = document.querySelector('.slider-wrapper');
+                
+                const isHidden = historySection.style.display === 'none';
+                
+                // Hiệu ứng
+                if (isHidden) {
+                    historySection.style.display = 'block';
+                    historySection.classList.add('fade-in');
+                    // Ẩn slider để tập trung vào bảng
+                    // sliderWrapper.style.display = 'none'; 
+                    this.innerHTML = '<i class="fas fa-eye-slash"></i> Ẩn Lịch sử';
+                    if(exportCsvBtn) exportCsvBtn.style.display = 'flex';
+                    
+                    // Cuộn xuống lịch sử
+                    historySection.scrollIntoView({behavior: "smooth"});
+                } else {
+                    historySection.style.display = 'none';
+                    // sliderWrapper.style.display = 'block';
+                    this.innerHTML = '<i class="fas fa-history"></i> Xem Lịch sử';
+                    if(exportCsvBtn) exportCsvBtn.style.display = 'none';
+                }
+            });
+        }
+    </script>
+    
+    {% include 'chatbot.html' %}
+</body>
+</html>

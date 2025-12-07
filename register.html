@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký Tài Khoản</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #2d3748;
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .register-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            width: 100%;
+            max-width: 450px;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .register-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: var(--primary-gradient);
+        }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .logo { width: 60px; margin-bottom: 0.5rem; }
+        h2 { color: var(--text-main); font-size: 1.6rem; margin-bottom: 1.5rem; }
+
+        /* Avatar Upload Styling */
+        .avatar-upload {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem auto;
+            cursor: pointer;
+        }
+
+        .avatar-preview {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #e2e8f0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: border-color 0.3s;
+        }
+
+        .avatar-overlay {
+            position: absolute;
+            bottom: 0; right: 0;
+            background: var(--primary-gradient);
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            border: 2px solid white;
+        }
+
+        .avatar-upload:hover .avatar-preview { border-color: #667eea; }
+
+        /* Form Inputs */
+        .input-group { margin-bottom: 1rem; text-align: left; }
+        .input-group label { display: block; font-size: 0.85rem; font-weight: 600; color: #4a5568; margin-bottom: 0.3rem; margin-left: 5px; }
+        
+        .input-wrapper { position: relative; }
+        .input-wrapper i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #cbd5e0; }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s;
+            background: #f7fafc;
+        }
+
+        .form-input:focus { background: #fff; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+        .form-input:focus + i { color: #667eea; }
+
+        .btn-register {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.2s;
+        }
+        .btn-register:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3); }
+
+        .login-link { display: block; margin-top: 1.5rem; color: #718096; text-decoration: none; font-size: 0.9rem; }
+        .login-link:hover { color: #5a67d8; text-decoration: underline; }
+
+        .alert-danger { background: #fff5f5; color: #c53030; padding: 10px; border-radius: 8px; margin-bottom: 1rem; font-size: 0.9rem; border: 1px solid #feb2b2; }
+    </style>
+</head>
+<body>
+    <div class="register-card">
+        <img src="{{ request.url_for('static', path='images/logo.png') }}" alt="Logo" class="logo">
+        <h2>Tạo Tài Khoản Mới</h2>
+
+        {% if error %}
+            <div class="alert alert-danger"><i class="fas fa-exclamation-triangle"></i> {{ error }}</div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+            <div class="avatar-upload" onclick="document.getElementById('avatar').click()">
+                <img id="preview" src="https://via.placeholder.com/100?text=Avatar" alt="Avatar Preview" class="avatar-preview">
+                <div class="avatar-overlay"><i class="fas fa-camera"></i></div>
+                <input type="file" id="avatar" name="avatar" accept="image/*" style="display: none;" onchange="previewImage(event)">
+            </div>
+            <p style="font-size: 0.8rem; color: #a0aec0; margin-top: -1rem; margin-bottom: 1rem;">Nhấn vào ảnh để tải lên avatar</p>
+
+            <div class="input-group">
+                <label for="username">Tên đăng nhập</label>
+                <div class="input-wrapper">
+                    <input type="text" id="username" name="username" class="form-input" placeholder="Chọn tên đăng nhập" required>
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Mật khẩu</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" name="password" class="form-input" placeholder="Mật khẩu bảo mật" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="confirm_password">Nhập lại mật khẩu</label>
+                <div class="input-wrapper">
+                    <input type="password" id="confirm_password" name="confirm_password" class="form-input" placeholder="Xác nhận mật khẩu" required>
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-register">Đăng ký ngay</button>
+        </form>
+
+        <a href="{{ request.url_for('login_get') }}" class="login-link">
+            Đã có tài khoản? <strong>Đăng nhập</strong>
+        </a>
+    </div>
+
+    <script>
+        function previewImage(event) {
+            var reader = new FileReader();
+            reader.onload = function(){
+                var output = document.getElementById('preview');
+                output.src = reader.result;
+            };
+            if(event.target.files[0]) {
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>
